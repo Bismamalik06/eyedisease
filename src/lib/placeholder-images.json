@@ -87,7 +87,7 @@
     {
       "id": "scan-history-scan003",
       "description": "Thumbnail of historical scan 003.",
-      "imageUrl": "https://images.unsplash.com/photo-1648999291185-0ac34a6dc3ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmV0aW5hJTIwbWFjcm98ZW58MHx8fHwxNzU4NjI3MTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1648999291185-0ac34a6dc3ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmV0aW5hJTIwbWFjcm98ZW58MHx8fHwxNzU4NjI3MTQ5fDA&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "retina macro"
     },
     {
@@ -95,6 +95,12 @@
       "description": "Thumbnail of historical scan 004.",
       "imageUrl": "https://images.unsplash.com/photo-1597428927562-9bc2c8ff8c52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxodW1hbiUyMGV5ZXxlbnwwfHx8fDE3NTg2MjcxNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "human eye"
+    },
+    {
+      "id": "contact-map-1",
+      "description": "A stylized map showing the location of the Visionary office in San Francisco.",
+      "imageUrl": "https://images.unsplash.com/photo-1593347594931-11b1de958a74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzYW4lMjBmcmFuY2lzY28lMjBtYXB8ZW58MHx8fHwxNzU5MjM1MjYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "San Francisco map"
     }
   ]
 }
