@@ -1,11 +1,10 @@
-import DashboardLayout from '../dashboard/layout';
+
 import DoctorCard from './components/doctor-card';
 import DoctorFilters from './components/doctor-filters';
 import { mockDoctors } from '@/lib/data';
 
 export default function DoctorsPage() {
   return (
-    <DashboardLayout>
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
@@ -22,6 +21,5 @@ export default function DoctorsPage() {
           ))}
         </div>
       </main>
-    </DashboardLayout>
   );
 }

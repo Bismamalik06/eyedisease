@@ -3,11 +3,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import DashboardLayout from "../dashboard/layout"
 
 export default function ProfilePage() {
   return (
-    <DashboardLayout>
         <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
             <div className="grid gap-4">
             <h1 className="text-2xl font-headline font-bold tracking-tight">Profile</h1>
@@ -55,6 +53,5 @@ export default function ProfilePage() {
             </div>
             </div>
         </main>
-    </DashboardLayout>
   )
 }

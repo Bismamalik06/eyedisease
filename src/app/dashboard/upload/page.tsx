@@ -9,9 +9,8 @@ import { useToast } from '@/hooks/use-toast';
 import { aiDiseaseDetection } from '@/ai/flows/ai-disease-detection';
 import type { AiDiseaseDetectionOutput } from '@/ai/flows/ai-disease-detection';
 import ResultsDisplay from '../components/results-display';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import DashboardLayout from '../layout';
 import UploadOptions from './components/upload-options';
+import React from 'react';
 
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -86,18 +85,15 @@ export default function UploadPage() {
 
   if (results) {
     return (
-        <DashboardLayout>
             <main className="flex-grow">
                 <div className="container mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
                      <ResultsDisplay results={results} isLoading={isLoading} />
                 </div>
             </main>
-        </DashboardLayout>
     )
   }
 
   return (
-    <DashboardLayout>
       <main className="flex-grow">
         <div className="container mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="space-y-8">
@@ -158,6 +154,5 @@ export default function UploadPage() {
           </div>
         </div>
       </main>
-    </DashboardLayout>
   );
 }

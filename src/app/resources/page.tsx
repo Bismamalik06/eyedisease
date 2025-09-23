@@ -1,14 +1,12 @@
-import DashboardLayout from '../dashboard/layout';
+
 import ResourceFinder from './components/resource-finder';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent } from '@/components/ui/card';
 
 export default function ResourcesPage() {
     const resourceHeaderImage = PlaceHolderImages.find(p => p.id === 'resources-header-1');
 
     return (
-        <DashboardLayout>
             <main className="flex flex-1 flex-col">
                 <div className="relative h-64 w-full">
                     {resourceHeaderImage && (
@@ -31,6 +29,5 @@ export default function ResourcesPage() {
                     <ResourceFinder />
                 </div>
             </main>
-        </DashboardLayout>
     );
 }

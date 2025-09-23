@@ -1,10 +1,9 @@
-import DashboardLayout from './layout';
+
 import DiseaseDetection from './components/disease-detection';
 import { DashboardStats } from './components/dashboard-stats';
 
 export default function DashboardPage() {
   return (
-    <DashboardLayout>
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
         <div className="flex items-center justify-between space-y-2">
           <div>
@@ -21,6 +20,5 @@ export default function DashboardPage() {
           <DiseaseDetection />
         </div>
       </main>
-    </DashboardLayout>
   );
 }

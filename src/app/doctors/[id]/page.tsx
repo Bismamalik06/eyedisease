@@ -1,5 +1,4 @@
 import Image from "next/image";
-import DashboardLayout from "@/app/dashboard/layout";
 import { mockDoctors } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +17,6 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
   const doctorImage = PlaceHolderImages.find(p => p.id === `doctor-avatar-${doctor.id}`);
 
   return (
-    <DashboardLayout>
       <main className="flex-1 p-4 md:p-8">
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-1 space-y-6">
@@ -84,6 +82,5 @@ export default function DoctorProfilePage({ params }: { params: { id: string } }
           </div>
         </div>
       </main>
-    </DashboardLayout>
   );
 }
