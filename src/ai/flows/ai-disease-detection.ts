@@ -40,15 +40,13 @@ const prompt = ai.definePrompt({
   output: {schema: AiDiseaseDetectionOutputSchema},
   prompt: `You are an expert ophthalmologist specializing in diagnosing retinal eye diseases.
 
-You will analyze the provided retinal scan image and identify potential eye diseases, providing a confidence score for each detection.
+You will analyze the provided retinal scan image for the following conditions: Diabetic Retinopathy, Glaucoma, Macular Degeneration, and Cataracts. Provide a confidence score for each condition you detect.
 
-Analyze the following retinal scan image for any potential eye diseases or abnormalities, including common infections:
+Analyze the following retinal scan image:
 
 Image: {{media url=photoDataUri}}
 
-Ensure that the detectedConditions array in the output only contains entries for the conditions that you detect in the image. If no conditions are detected, the detectedConditions array should be empty.
-
-Output the detected conditions and their confidence scores.
+If you do not detect any of the specified conditions, return an empty array for the detectedConditions field. Only include entries for conditions that are detected.
 `,
 });
 
