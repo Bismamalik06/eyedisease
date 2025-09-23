@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Book,
   Home,
@@ -10,6 +10,7 @@ import {
   User,
   History,
   Upload,
+  ArrowLeft,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -32,6 +33,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const NavLinks = ({isMobile = false}: {isMobile?: boolean}) => (
     <nav className={cn("grid items-start gap-2 text-sm font-medium", isMobile && "px-4")}>
@@ -86,6 +88,10 @@ export default function DashboardLayout({
                 <NavLinks isMobile />
             </SheetContent>
           </Sheet>
+          <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => router.back()}>
+            <ArrowLeft className="h-4 w-4" />
+            <span className="sr-only">Back</span>
+          </Button>
           <div className="w-full flex-1">
             {/* Optional: Add search bar here */}
           </div>
