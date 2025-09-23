@@ -28,7 +28,6 @@ const features = [
 ];
 
 const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image-1');
-const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us-1');
 
 export default function Home() {
   const heroImageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuC3eLHbzjsaJvrmqp8aLJsMpxIjcVHZ2g-8thDooGGxBEWukMWIQah1UbBCY9r7Nlof5XWMxpQsn2Ezq4XI5nMSM9LiEFi5Civf3q7m0iygIOhwqqogtURvPGMrxkuvaM-RJYfl11rbjFl1ySM4OGXh7xPfUo-C9QRpvco-BCUDk1WQZdBXjhJTq1rjXy_ekJ9hRG1jtJEIrKTp23R4X2Zx_S9p9w6qP6GFBCNFgNfqoSdId6YQnv34yQbwZw6lbhrcVkwlOIV58A";
@@ -83,33 +82,6 @@ export default function Home() {
                   </CardContent>
                 </Card>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="w-full py-20 md:py-32 bg-background">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">About Visionary</h2>
-                <p className="mt-4 text-muted-foreground">
-                  Visionary was founded by a team of ophthalmologists, AI researchers, and software engineers with a shared goal: to make early detection of eye diseases accessible to everyone. We believe that technology can bridge the gap between patients and specialists, empowering individuals to take control of their health.
-                </p>
-                <p className="mt-4 text-muted-foreground">
-                  Our mission is to prevent blindness through affordable and accurate AI-powered screening. By leveraging cutting-edge technology, we provide a reliable first line of defense against preventable vision loss.
-                </p>
-              </div>
-              <div className="relative h-80 w-full overflow-hidden rounded-lg shadow-2xl">
-                {aboutImage && (
-                  <Image
-                    src={aboutImage.imageUrl}
-                    alt={aboutImage.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={aboutImage.imageHint}
-                  />
-                )}
-              </div>
             </div>
           </div>
         </section>
