@@ -5,15 +5,14 @@ import { useState } from 'react';
 import DoctorCard from './components/doctor-card';
 import DoctorFilters from './components/doctor-filters';
 import { mockDoctors } from '@/lib/data';
+import type { Doctor } from '@/lib/types';
 
 export default function DoctorsPage() {
-  const [location, setLocation] = useState('all');
+  const [location, setLocation] = useState('');
   const [specialty, setSpecialty] = useState('all');
 
-  const uniqueLocations = [...new Set(mockDoctors.map(doctor => doctor.location))];
-
-  const filteredDoctors = mockDoctors.filter((doctor) => {
-    const matchesLocation = location === 'all' || doctor.location === location;
+  const filteredDoctors = mockDoctors.filter((doctor: Doctor) => {
+    const matchesLocation = location === '' || doctor.location.toLowerCase().includes(location.toLowerCase());
     const matchesSpecialty = specialty === 'all' || doctor.specialty.toLowerCase().replace(/ /g, '-') === specialty;
     return matchesLocation && matchesSpecialty;
   });
@@ -29,7 +28,6 @@ export default function DoctorsPage() {
              <DoctorFilters
                 location={location}
                 specialty={specialty}
-                locations={uniqueLocations}
                 onLocationChange={setLocation}
                 onSpecialtyChange={setSpecialty}
              />

@@ -2,29 +2,24 @@
 'use client';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
 
 interface DoctorFiltersProps {
     location: string;
     specialty: string;
-    locations: string[];
     onLocationChange: (value: string) => void;
     onSpecialtyChange: (value: string) => void;
 }
 
-export default function DoctorFilters({ location, specialty, locations, onLocationChange, onSpecialtyChange }: DoctorFiltersProps) {
+export default function DoctorFilters({ location, specialty, onLocationChange, onSpecialtyChange }: DoctorFiltersProps) {
   return (
     <div className="flex flex-col md:flex-row gap-2">
-        <Select value={location} onValueChange={onLocationChange}>
-            <SelectTrigger className="w-full md:w-[200px]">
-                <SelectValue placeholder="Filter by location" />
-            </SelectTrigger>
-            <SelectContent>
-                <SelectItem value="all">All Locations</SelectItem>
-                {locations.map(loc => (
-                    <SelectItem key={loc} value={loc}>{loc}</SelectItem>
-                ))}
-            </SelectContent>
-        </Select>
+        <Input 
+            placeholder="Filter by location" 
+            value={location}
+            onChange={(e) => onLocationChange(e.target.value)}
+            className="w-full md:w-[200px]"
+        />
         <Select value={specialty} onValueChange={onSpecialtyChange}>
             <SelectTrigger className="w-full md:w-[200px]">
                 <SelectValue placeholder="Filter by specialty" />
