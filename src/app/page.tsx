@@ -1,3 +1,6 @@
+
+'use client'
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -31,9 +34,9 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <MainNav />
       <main className="flex-grow">
-        <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
+        <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card overflow-hidden">
           <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 animate-fade-in-up">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold tracking-tighter">
                 Clearer Vision,
                 <br />
@@ -51,7 +54,7 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="relative h-64 md:h-96 rounded-xl overflow-hidden shadow-2xl">
+            <div className="relative h-64 md:h-96 rounded-xl overflow-hidden shadow-2xl animate-fade-in scale-105">
               {heroImage && (
                 <Image
                   src={heroImage.imageUrl}
@@ -77,7 +80,11 @@ export default function Home() {
             </div>
             <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-3">
               {features.map((feature, index) => (
-                <Card key={index} className="transform hover:scale-105 transition-transform duration-300 shadow-lg">
+                <Card 
+                  key={index} 
+                  className="transform hover:scale-105 transition-transform duration-300 shadow-lg animate-fade-in-up"
+                  style={{animationDelay: `${index * 150}ms`, animationFillMode: 'both'}}
+                >
                   <CardHeader className="flex flex-col items-center text-center space-y-4">
                     {feature.icon}
                     <CardTitle className="font-headline">{feature.title}</CardTitle>
