@@ -42,11 +42,9 @@ const prompt = ai.definePrompt({
 
 You will analyze the provided retinal scan image and identify potential eye diseases, providing a confidence score for each detection.
 
-Analyze the following retinal scan image for potential eye diseases:
+Analyze the following retinal scan image for any potential eye diseases or abnormalities, including common infections:
 
 Image: {{media url=photoDataUri}}
-
-Conditions to detect: Diabetic Retinopathy, Glaucoma, Macular Degeneration, Cataracts.
 
 Ensure that the detectedConditions array in the output only contains entries for the conditions that you detect in the image. If no conditions are detected, the detectedConditions array should be empty.
 
