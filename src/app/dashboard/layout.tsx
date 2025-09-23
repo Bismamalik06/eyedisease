@@ -11,7 +11,6 @@ import {
   Stethoscope,
   User,
   History,
-  Upload,
   ArrowLeft,
   Settings,
   FileText,
@@ -24,7 +23,6 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
-  { href: '/dashboard/upload', icon: Upload, label: 'Upload' },
   { href: '/dashboard/history', icon: History, label: 'History' },
   { href: '/dashboard/doctors', icon: Stethoscope, label: 'Doctors' },
   { href: '/dashboard/reports', icon: FileText, label: 'Reports' },

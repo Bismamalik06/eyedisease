@@ -1,60 +1,106 @@
 'use client';
 
-import { CheckCircle } from 'lucide-react';
-import { Card, CardHeader, CardContent } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  Book,
+  Home,
+  Menu,
+  Stethoscope,
+  User,
+  History,
+  ArrowLeft,
+  Settings,
+  FileText,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Logo } from '@/components/logo';
+import { UserNav } from '@/components/user-nav';
+import { cn } from '@/lib/utils';
 
-function RadioCard(props: {
-  value: string;
-  title: string;
-  description: string;
-  name: string;
-  defaultChecked?: boolean;
+const navItems = [
+  { href: '/dashboard', icon: Home, label: 'Dashboard' },
+  { href: '/dashboard/history', icon: History, label: 'History' },
+  { href: '/dashboard/doctors', icon: Stethoscope, label: 'Doctors' },
+  { href: '/dashboard/reports', icon: FileText, label: 'Reports' },
+  { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
+  { href: '/resources', icon: Book, label: 'Resources' },
+  { href: '/profile', icon: User, label: 'Profile' },
+];
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
 }) {
-  return (
-    <Label
-      htmlFor={props.value}
-      className="relative flex cursor-pointer rounded-lg border bg-card p-4 shadow-sm focus-within:ring-2 focus-within:ring-primary has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary"
-    >
-      <RadioGroupItem value={props.value} id={props.value} className="sr-only" />
-      <span className="flex flex-1">
-        <span className="flex flex-col">
-          <span className="block text-sm font-medium text-card-foreground">{props.title}</span>
-          <span className="mt-1 flex items-center text-xs text-muted-foreground">{props.description}</span>
-        </span>
-      </span>
-      <CheckCircle className="text-primary invisible h-5 w-5 -translate-y-px absolute top-4 right-4" />
-    </Label>
-  );
-}
+  const pathname = usePathname();
+  const router = useRouter();
 
-export default function UploadOptions() {
+  const NavLinks = ({isMobile = false}: {isMobile?: boolean}) => (
+    <nav className={cn("grid items-start gap-2 text-sm font-medium", isMobile && "px-4")}>
+      {navItems.map(({ href, icon: Icon, label }) => (
+        <Link
+          key={href}
+          href={href}
+          className={cn(
+            'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+            { 'bg-muted text-primary': pathname.startsWith(href) && (href !== '/dashboard' || pathname === '/dashboard') }
+          )}
+        >
+          <Icon className="h-4 w-4" />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+
   return (
-    <>
-      <Card>
-        <CardHeader>
-          <legend className="text-lg font-semibold text-card-foreground">Image Quality</legend>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup defaultValue="high" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <RadioCard name="image-quality" value="high" title="High" description="Best for analysis" />
-            <RadioCard name="image-quality" value="medium" title="Medium" description="Balanced option" />
-            <RadioCard name="image-quality" value="low" title="Low" description="Faster uploads" />
-          </RadioGroup>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <legend className="text-lg font-semibold text-card-foreground">File Type</legend>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup defaultValue="jpg" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <RadioCard name="file-type" value="jpg" title="JPG" description="Smaller file size" />
-            <RadioCard name="file-type" value="png" title="PNG" description="Higher quality" />
-          </RadioGroup>
-        </CardContent>
-      </Card>
-    </>
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+      <div className="hidden border-r bg-muted/40 md:block">
+        <div className="flex h-full max-h-screen flex-col gap-2">
+          <div className="flex h-16 items-center border-b px-6">
+            <Link href="/" className="flex items-center gap-2 font-semibold">
+              <Logo />
+            </Link>
+          </div>
+          <div className="flex-1">
+            <NavLinks />
+          </div>
+          <div className="mt-auto p-4">
+            {/* Can add a card here for support or upgrade */}
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-col">
+        <header className="flex h-16 items-center gap-4 border-b bg-muted/40 px-4 lg:px-6">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="shrink-0 md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle navigation menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="flex flex-col">
+                <div className="flex h-16 items-center border-b px-2 mb-4">
+                    <Link href="/" className="flex items-center gap-2 font-semibold">
+                    <Logo />
+                    </Link>
+                </div>
+                <NavLinks isMobile />
+            </SheetContent>
+          </Sheet>
+          <Button variant="outline" size="sm" onClick={() => router.back()}>
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back</span>
+          </Button>
+          <div className="w-full flex-1">
+            {/* Optional: Add search bar here */}
+          </div>
+          <UserNav />
+        </header>
+        {children}
+      </div>
+    </div>
   );
 }
