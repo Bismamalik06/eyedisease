@@ -49,7 +49,7 @@ export default function ContactPage() {
                                         </div>
                                         <div className="space-y-2">
                                             <Label htmlFor="email">Email</Label>
-                                            <Input id="email" type="email" placeholder="john.doe@example.com" required />
+                                            <Input id="email" type="email" placeholder="youremail@gmail.com" required />
                                         </div>
                                         <div className="space-y-2">
                                             <Label htmlFor="message">Message</Label>

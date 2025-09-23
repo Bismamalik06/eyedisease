@@ -22,7 +22,7 @@ export default function ProfilePage() {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="email">Email</Label>
-                        <Input id="email" type="email" defaultValue="john.doe@example.com" disabled />
+                        <Input id="email" type="email" defaultValue="youremail@gmail.com" disabled />
                     </div>
                 </div>
                 <div className="space-y-2">
