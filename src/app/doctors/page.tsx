@@ -8,11 +8,11 @@ import { mockDoctors } from '@/lib/data';
 import type { Doctor } from '@/lib/types';
 
 export default function DoctorsPage() {
-  const [name, setName] = useState('');
+  const [name, setName] = useState('all');
   const [specialty, setSpecialty] = useState('all');
 
   const filteredDoctors = mockDoctors.filter((doctor: Doctor) => {
-    const matchesName = name === '' || doctor.name.toLowerCase().includes(name.toLowerCase());
+    const matchesName = name === 'all' || doctor.name === name;
     const matchesSpecialty = specialty === 'all' || doctor.specialty.toLowerCase().replace(/ /g, '-') === specialty;
     return matchesName && matchesSpecialty;
   });
@@ -26,6 +26,7 @@ export default function DoctorsPage() {
           </div>
           <div className="w-full md:w-auto">
              <DoctorFilters
+                doctors={mockDoctors}
                 name={name}
                 specialty={specialty}
                 onNameChange={setName}

@@ -2,35 +2,41 @@
 'use client';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Input } from "@/components/ui/input"
+import { Doctor } from "@/lib/types";
 
 interface DoctorFiltersProps {
+    doctors: Doctor[];
     name: string;
     specialty: string;
     onNameChange: (value: string) => void;
     onSpecialtyChange: (value: string) => void;
 }
 
-export default function DoctorFilters({ name, specialty, onNameChange, onSpecialtyChange }: DoctorFiltersProps) {
+export default function DoctorFilters({ doctors, name, specialty, onNameChange, onSpecialtyChange }: DoctorFiltersProps) {
+    const specialties = [...new Set(doctors.map(d => d.specialty))];
+
   return (
     <div className="flex flex-col md:flex-row gap-2">
-        <Input 
-            placeholder="Filter by name" 
-            value={name}
-            onChange={(e) => onNameChange(e.target.value)}
-            className="w-full md:w-[200px]"
-        />
+        <Select value={name} onValueChange={onNameChange}>
+            <SelectTrigger className="w-full md:w-[200px]">
+                <SelectValue placeholder="Filter by name" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="all">All Doctors</SelectItem>
+                {doctors.map(doctor => (
+                    <SelectItem key={doctor.id} value={doctor.name}>{doctor.name}</SelectItem>
+                ))}
+            </SelectContent>
+        </Select>
         <Select value={specialty} onValueChange={onSpecialtyChange}>
             <SelectTrigger className="w-full md:w-[200px]">
                 <SelectValue placeholder="Filter by specialty" />
             </SelectTrigger>
             <SelectContent>
                 <SelectItem value="all">All Specialties</SelectItem>
-                <SelectItem value="diabetic-retinopathy">Diabetic Retinopathy</SelectItem>
-                <SelectItem value="glaucoma-specialist">Glaucoma Specialist</SelectItem>
-                <SelectItem value="macular-degeneration">Macular Degeneration</SelectItem>
-                <SelectItem value="cataract-surgery">Cataract Surgery</SelectItem>
-                <SelectItem value="general-ophthalmology">General Ophthalmology</SelectItem>
+                {specialties.map(spec => (
+                     <SelectItem key={spec} value={spec.toLowerCase().replace(/ /g, '-')}>{spec}</SelectItem>
+                ))}
             </SelectContent>
         </Select>
     </div>
