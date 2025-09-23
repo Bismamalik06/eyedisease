@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image-1",
+      "description": "A futuristic and abstract representation of an eye being scanned by light.",
+      "imageUrl": "https://images.unsplash.com/photo-1635189540317-237caa86cf9a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhYnN0cmFjdCUyMGV5ZXxlbnwwfHx8fDE3NTg2MjcwNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract eye"
+    },
+    {
+      "id": "how-it-works-1",
+      "description": "A close-up of a doctor's hands using a modern tablet to review a retinal scan.",
+      "imageUrl": "https://images.unsplash.com/photo-1577368211130-4bbd0181ddf0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpY2FsJTIwdGFibGV0fGVufDB8fHx8MTc1ODYyNzE0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical tablet"
+    },
+    {
+      "id": "retina-scan-placeholder-1",
+      "description": "A detailed, high-resolution retinal scan with vibrant arteries and veins.",
+      "imageUrl": "https://images.unsplash.com/photo-1572470682591-d0fde2bd15a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXRpbmElMjBzY2FufGVufDB8fHx8MTc1ODYyNzE0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retina scan"
+    },
+    {
+      "id": "resources-header-1",
+      "description": "A calm and studious library or reading room with a focus on medical textbooks.",
+      "imageUrl": "https://images.unsplash.com/photo-1576670158645-ef7b03134e32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwbGlicmFyeXxlbnwwfHx8fDE3NTg2MjcxNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical library"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "A profile picture of a person looking friendly and approachable.",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NTg1ODUxMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "doctor-avatar-1",
+      "description": "Professional headshot of Dr. Evelyn Reed.",
+      "imageUrl": "https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N0b3IlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzU4NTkwODAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor professional"
+    },
+    {
+      "id": "doctor-avatar-2",
+      "description": "Professional headshot of Dr. Samuel Chen.",
+      "imageUrl": "https://images.unsplash.com/photo-1659353885824-1199aeeebfc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZG9jdG9yJTIwc21pbGluZ3xlbnwwfHx8fDE3NTg1NTk4MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor smiling"
+    },
+    {
+      "id": "doctor-avatar-3",
+      "description": "Professional headshot of Dr. Maria Garcia.",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg1OTUwMjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman doctor"
+    },
+    {
+      "id": "doctor-avatar-4",
+      "description": "Professional headshot of Dr. Ben Carter.",
+      "imageUrl": "https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBkb2N0b3J8ZW58MHx8fHwxNzU4NTk1MDIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man doctor"
+    },
+    {
+      "id": "doctor-avatar-5",
+      "description": "Professional headshot of Dr. Aisha Khan.",
+      "imageUrl": "https://images.unsplash.com/photo-1673865641073-4479f93a7776?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmZW1hbGUlMjBkb2N0b3J8ZW58MHx8fHwxNzU4NjA1ODQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female doctor"
+    },
+    {
+      "id": "doctor-avatar-6",
+      "description": "Professional headshot of Dr. Kenji Tanaka.",
+      "imageUrl": "https://images.unsplash.com/photo-1576089235406-0612d7bb033e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhc2lhbiUyMGRvY3RvcnxlbnwwfHx8fDE3NTg2MjcxNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "asian doctor"
+    },
+    {
+      "id": "scan-history-scan001",
+      "description": "Thumbnail of historical scan 001.",
+      "imageUrl": "https://images.unsplash.com/photo-1662887295613-4c1f1d797281?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZXRpbmElMjBzY2FufGVufDB8fHx8MTc1ODYyNzE0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retina scan"
+    },
+    {
+      "id": "scan-history-scan002",
+      "description": "Thumbnail of historical scan 002.",
+      "imageUrl": "https://images.unsplash.com/photo-1705071393219-7c0c65afa314?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxleWUlMjBzY2FufGVufDB8fHx8MTc1ODYyNzE0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eye scan"
+    },
+    {
+      "id": "scan-history-scan003",
+      "description": "Thumbnail of historical scan 003.",
+      "imageUrl": "https://images.unsplash.com/photo-1648999291185-0ac34a6dc3ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cmV0aW5hJTIwbWFjcm98ZW58MHx8fHwxNzU4NjI3MTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "retina macro"
+    },
+    {
+      "id": "scan-history-scan004",
+      "description": "Thumbnail of historical scan 004.",
+      "imageUrl": "https://images.unsplash.com/photo-1597428927562-9bc2c8ff8c52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxodW1hbiUyMGV5ZXxlbnwwfHx8fDE3NTg2MjcxNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "human eye"
+    }
+  ]
 }
