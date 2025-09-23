@@ -23,17 +23,27 @@ export function UserNav() {
   const [email, setEmail] = useState("youremail@gmail.com");
   const [fallback, setFallback] = useState("U");
 
-  useEffect(() => {
+  const updateUserData = () => {
     if (typeof window !== 'undefined') {
       const storedName = localStorage.getItem('user_name');
       const storedEmail = localStorage.getItem('user_email');
       if (storedName) {
         setName(storedName);
-        setFallback(storedName.charAt(0).toUpperCase());
+        setFallback(storedName.split(' ').map(n => n[0]).join('').toUpperCase());
       }
       if (storedEmail) {
         setEmail(storedEmail);
       }
+    }
+  };
+
+  useEffect(() => {
+    updateUserData();
+    
+    window.addEventListener('storage', updateUserData);
+
+    return () => {
+        window.removeEventListener('storage', updateUserData);
     }
   }, []);
 

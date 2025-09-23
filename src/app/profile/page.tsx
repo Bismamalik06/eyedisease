@@ -50,11 +50,14 @@ export default function ProfilePage() {
     if (typeof window !== 'undefined') {
         localStorage.setItem('user_name', name);
         localStorage.setItem('user_email', email);
+        // This will trigger a re-render in other components that might be listening
+        window.dispatchEvent(new Event('storage'));
     }
     toast({
       title: "Profile Updated",
       description: "Your changes have been saved successfully.",
     });
+    setFallback(name.split(' ').map(n => n[0]).join(''));
   };
   
   const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
