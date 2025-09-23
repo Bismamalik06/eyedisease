@@ -15,9 +15,28 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { LayoutDashboard, LifeBuoy, LogOut, User } from 'lucide-react';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useEffect, useState } from "react";
 
 export function UserNav() {
   const userAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
+  const [name, setName] = useState("Your Name");
+  const [email, setEmail] = useState("youremail@gmail.com");
+  const [fallback, setFallback] = useState("U");
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const storedName = localStorage.getItem('user_name');
+      const storedEmail = localStorage.getItem('user_email');
+      if (storedName) {
+        setName(storedName);
+        setFallback(storedName.charAt(0).toUpperCase());
+      }
+      if (storedEmail) {
+        setEmail(storedEmail);
+      }
+    }
+  }, []);
+
 
   return (
     <DropdownMenu>
@@ -27,16 +46,16 @@ export function UserNav() {
              {userAvatar && (
               <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />
             )}
-            <AvatarFallback>U</AvatarFallback>
+            <AvatarFallback>{fallback}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Your Name</p>
+            <p className="text-sm font-medium leading-none">{name}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              youremail@gmail.com
+              {email}
             </p>
           </div>
         </DropdownMenuLabel>

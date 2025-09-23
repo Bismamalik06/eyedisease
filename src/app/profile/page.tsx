@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,8 @@ export default function ProfilePage() {
   const userAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
   const [avatarPreview, setAvatarPreview] = useState<string | null>(userAvatar?.imageUrl || null);
   const [name, setName] = useState("Your Name");
+  const [email, setEmail] = useState("youremail@gmail.com");
+  const [fallback, setFallback] = useState("YN");
   const [contact, setContact] = useState("+1 (555) 123-4567");
   const [medicalHistory, setMedicalHistory] = useState("e.g., Type 2 Diabetes diagnosed in 2015, family history of glaucoma...");
   const [dob, setDob] = useState<Date | undefined>();
@@ -30,7 +32,25 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const storedName = localStorage.getItem('user_name');
+      const storedEmail = localStorage.getItem('user_email');
+      if (storedName) {
+        setName(storedName);
+        setFallback(storedName.split(' ').map(n => n[0]).join(''));
+      }
+      if (storedEmail) {
+        setEmail(storedEmail);
+      }
+    }
+  }, []);
+
   const handleSaveChanges = () => {
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('user_name', name);
+        localStorage.setItem('user_email', email);
+    }
     toast({
       title: "Profile Updated",
       description: "Your changes have been saved successfully.",
@@ -63,7 +83,7 @@ export default function ProfilePage() {
                         <div className="relative">
                             <Avatar className="h-24 w-24">
                                 {avatarPreview && <AvatarImage src={avatarPreview} alt="User Avatar" />}
-                                <AvatarFallback>YN</AvatarFallback>
+                                <AvatarFallback>{fallback}</AvatarFallback>
                             </Avatar>
                             <Button size="icon" variant="outline" className="absolute bottom-0 right-0 rounded-full h-8 w-8" onClick={() => fileInputRef.current?.click()}>
                                 <Upload className="h-4 w-4"/>
@@ -78,7 +98,7 @@ export default function ProfilePage() {
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="email">Email</Label>
-                                <Input id="email" type="email" defaultValue="youremail@gmail.com" disabled />
+                                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                             </div>
                         </div>
                     </div>
