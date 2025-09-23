@@ -1,6 +1,6 @@
 
 
-import RecentAnalysis from './components/recent-analysis';
+import DiseaseDetection from './components/disease-detection';
 import HistoricalData from './components/historical-data';
 
 export default function DashboardPage() {
@@ -16,7 +16,7 @@ export default function DashboardPage() {
             </p>
           </div>
         </div>
-        <RecentAnalysis />
+        <DiseaseDetection />
         <HistoricalData />
       </main>
   );
