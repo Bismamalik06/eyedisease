@@ -13,6 +13,8 @@ import {
   History,
   Upload,
   ArrowLeft,
+  Settings,
+  FileText,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -22,9 +24,11 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
-  { href: '/dashboard/upload', icon: Upload, label: 'New Scan' },
+  { href: '/dashboard/upload', icon: Upload, label: 'Upload' },
   { href: '/dashboard/history', icon: History, label: 'History' },
   { href: '/dashboard/doctors', icon: Stethoscope, label: 'Doctors' },
+  { href: '/dashboard/reports', icon: FileText, label: 'Reports' },
+  { href: '/dashboard/settings', icon: Settings, label: 'Settings' },
   { href: '/resources', icon: Book, label: 'Resources' },
   { href: '/profile', icon: User, label: 'Profile' },
 ];
