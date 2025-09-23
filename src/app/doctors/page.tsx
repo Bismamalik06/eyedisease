@@ -7,11 +7,13 @@ import DoctorFilters from './components/doctor-filters';
 import { mockDoctors } from '@/lib/data';
 
 export default function DoctorsPage() {
-  const [location, setLocation] = useState('');
+  const [location, setLocation] = useState('all');
   const [specialty, setSpecialty] = useState('all');
 
+  const uniqueLocations = [...new Set(mockDoctors.map(doctor => doctor.location))];
+
   const filteredDoctors = mockDoctors.filter((doctor) => {
-    const matchesLocation = doctor.location.toLowerCase().includes(location.toLowerCase());
+    const matchesLocation = location === 'all' || doctor.location === location;
     const matchesSpecialty = specialty === 'all' || doctor.specialty.toLowerCase().replace(/ /g, '-') === specialty;
     return matchesLocation && matchesSpecialty;
   });
@@ -27,6 +29,7 @@ export default function DoctorsPage() {
              <DoctorFilters
                 location={location}
                 specialty={specialty}
+                locations={uniqueLocations}
                 onLocationChange={setLocation}
                 onSpecialtyChange={setSpecialty}
              />
