@@ -30,42 +30,32 @@ const features = [
 const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image-1');
 
 export default function Home() {
+  const heroImageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuC3eLHbzjsaJvrmqp8aLJsMpxIjcVHZ2g-8thDooGGxBEWukMWIQah1UbBCY9r7Nlof5XWMxpQsn2Ezq4XI5nMSM9LiEFi5Civf3q7m0iygIOhwqqogtURvPGMrxkuvaM-RJYfl11rbjFl1ySM4OGXh7xPfUo-C9QRpvco-BCUDk1WQZdBXjhJTq1rjXy_ekJ9hRG1jtJEIrKTp23R4X2Zx_S9p9w6qP6GFBCNFgNfqoSdId6YQnv34yQbwZw6lbhrcVkwlOIV58A";
+
   return (
     <div className="flex flex-col min-h-screen">
       <MainNav />
-      <main className="flex-grow">
-        <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card overflow-hidden">
-          <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 items-center">
-            <div className="space-y-6 animate-fade-in-up">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold tracking-tighter">
-                Welcome to Visionary
-              </h1>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                Your partner in eye health. Our AI-powered technology detects retinal diseases early, and our seamless appointment booking system connects you with top specialists.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button asChild size="lg">
-                  <Link href="/dashboard">Get Started</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="#features">Learn More</Link>
-                </Button>
-              </div>
+      <main className="flex-1">
+        <div className="relative flex items-center justify-center py-20 lg:py-32 overflow-hidden min-h-[calc(100vh-65px)]">
+            <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: `linear-gradient(to top, rgba(16, 29, 34, 0.9) 0%, rgba(16, 29, 34, 0.4) 50%, rgba(16, 29, 34, 0.9) 100%), url("${heroImageUrl}")`}}></div>
+            <div className="absolute inset-0 bg-background/30 dark:bg-background/60"></div>
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div className="max-w-3xl mx-auto">
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white">Welcome to Visionary</h1>
+                    <p className="mt-4 text-base sm:text-lg lg:text-xl text-gray-200 dark:text-gray-300 max-w-2xl mx-auto">
+                        Your partner in eye health. Our AI-powered technology detects retinal diseases early, and our seamless appointment booking system connects you with top specialists.
+                    </p>
+                    <div className="mt-8 flex flex-wrap justify-center gap-4">
+                        <Button asChild size="lg" className="min-w-[120px] h-12 px-6 text-base font-bold shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105">
+                          <Link href="/dashboard">Get Started</Link>
+                        </Button>
+                        <Button asChild variant="outline" size="lg" className="min-w-[120px] h-12 px-6 bg-white/10 dark:bg-white/10 text-white text-base font-bold shadow-lg backdrop-blur-sm hover:bg-white/20 dark:hover:bg-white/20 border-0 hover:border-0 focus-visible:outline-white transition-all duration-300 ease-in-out transform hover:scale-105">
+                          <Link href="#features">Learn More</Link>
+                        </Button>
+                    </div>
+                </div>
             </div>
-            <div className="relative h-64 md:h-96 rounded-xl overflow-hidden shadow-2xl animate-fade-in scale-105">
-              {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt={heroImage.description}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  data-ai-hint={heroImage.imageHint}
-                  priority
-                />
-              )}
-            </div>
-          </div>
-        </section>
+        </div>
 
         <section id="features" className="w-full py-20 md:py-32">
           <div className="container mx-auto px-4 md:px-6">

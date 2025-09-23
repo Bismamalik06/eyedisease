@@ -4,19 +4,25 @@ import { Logo } from '@/components/logo';
 
 export function MainNav() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-20 border-b border-gray-200/50 dark:border-gray-800/50 bg-background/80 dark:bg-background/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/">
           <Logo />
         </Link>
-        <nav className="flex items-center gap-4">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Log In</Link>
-          </Button>
+        <nav className="hidden lg:flex items-center gap-8">
+            <Link className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Home</Link>
+            <Link className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">About</Link>
+            <Link className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Services</Link>
+            <Link className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Contact</Link>
+        </nav>
+        <div className="flex items-center gap-2">
           <Button asChild>
             <Link href="/signup">Sign Up</Link>
           </Button>
-        </nav>
+          <Button variant="secondary" asChild className="bg-primary/20 dark:bg-primary/20 text-primary hover:bg-primary/30 dark:hover:bg-primary/30">
+            <Link href="/login">Log In</Link>
+          </Button>
+        </div>
       </div>
     </header>
   );
