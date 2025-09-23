@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -42,7 +43,26 @@ export default function BookingForm({ doctorName }: { doctorName: string }) {
   }
 
   if (!isClient) {
-    return null;
+    return <Card>
+      <CardHeader>
+        <CardTitle className="font-headline text-xl">Book an Appointment</CardTitle>
+        <CardDescription>Select a date and time to schedule your consultation.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="grid md:grid-cols-2 gap-8">
+            <div className="rounded-md border h-[305px] w-[280px] animate-pulse bg-muted"></div>
+            <div className="space-y-4">
+                 <div className="h-5 w-48 animate-pulse bg-muted rounded-md"></div>
+                 <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mb-6">
+                    {availableTimes.map((time) => (
+                        <div key={time} className="h-10 w-full animate-pulse bg-muted rounded-md"></div>
+                    ))}
+                 </div>
+                 <div className="h-10 w-full animate-pulse bg-muted rounded-md"></div>
+            </div>
+        </div>
+      </CardContent>
+    </Card>;
   }
 
   return (

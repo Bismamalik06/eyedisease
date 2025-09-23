@@ -1,3 +1,4 @@
+
 'use client';
 
 import { notFound } from 'next/navigation';
@@ -77,7 +78,7 @@ export default function ScanDetailsPage({ params }: { params: { id: string } }) 
                         <div className="pt-4 text-center">
                             <p className="text-sm text-muted-foreground mb-4">A high-confidence detection was found. We recommend consulting a specialist.</p>
                             <Button asChild>
-                                <Link href="/doctors">Find a Doctor</Link>
+                                <Link href="/dashboard/doctors">Find a Doctor</Link>
                             </Button>
                         </div>
                     </div>

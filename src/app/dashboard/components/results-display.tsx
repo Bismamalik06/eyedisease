@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -71,7 +72,7 @@ export default function ResultsDisplay({ results, isLoading }: ResultsDisplayPro
             <div className="pt-4 text-center">
                 <p className="text-sm text-muted-foreground mb-4">A high-confidence detection was found. We recommend consulting a specialist.</p>
                 <Button asChild>
-                    <Link href="/doctors">Find a Doctor</Link>
+                    <Link href="/dashboard/doctors">Find a Doctor</Link>
                 </Button>
             </div>
           </div>

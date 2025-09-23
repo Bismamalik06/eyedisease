@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,7 +41,7 @@ export default function DoctorCard({ doctor }: { doctor: Doctor }) {
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild className="w-full">
-          <Link href={`/doctors/${doctor.id}`}>View Profile</Link>
+          <Link href={`/dashboard/doctors/${doctor.id}`}>View Profile</Link>
         </Button>
       </CardFooter>
     </Card>

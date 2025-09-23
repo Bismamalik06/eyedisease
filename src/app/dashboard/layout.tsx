@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -23,7 +24,7 @@ const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/dashboard/upload', icon: Upload, label: 'New Scan' },
   { href: '/dashboard/history', icon: History, label: 'History' },
-  { href: '/doctors', icon: Stethoscope, label: 'Doctors' },
+  { href: '/dashboard/doctors', icon: Stethoscope, label: 'Doctors' },
   { href: '/resources', icon: Book, label: 'Resources' },
   { href: '/profile', icon: User, label: 'Profile' },
 ];
@@ -44,7 +45,7 @@ export default function DashboardLayout({
           href={href}
           className={cn(
             'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
-            { 'bg-muted text-primary': pathname === href }
+            { 'bg-muted text-primary': pathname.startsWith(href) && (href !== '/dashboard' || pathname === '/dashboard') }
           )}
         >
           <Icon className="h-4 w-4" />
