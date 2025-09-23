@@ -38,12 +38,10 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6 animate-fade-in-up">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold tracking-tighter">
-                Clearer Vision,
-                <br />
-                Smarter Healthcare.
+                Welcome to Visionary
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                RetinaGuard uses advanced AI to analyze retinal scans, providing early detection of eye diseases. Take control of your eye health today.
+                Your partner in eye health. Our AI-powered technology detects retinal diseases early, and our seamless appointment booking system connects you with top specialists.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild size="lg">
@@ -142,7 +140,7 @@ export default function Home() {
       </main>
       <footer className="bg-card border-t">
         <div className="container mx-auto px-4 md:px-6 py-6 flex justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} RetinaGuard. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Visionary. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="#" className="hover:text-primary">Privacy Policy</Link>
             <Link href="#" className="hover:text-primary">Terms of Service</Link>
