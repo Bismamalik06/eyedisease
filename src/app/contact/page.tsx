@@ -15,7 +15,6 @@ import Link from 'next/link';
 
 export default function ContactPage() {
     const { toast } = useToast();
-    const contactMapImage = PlaceHolderImages.find(p => p.id === 'contact-map-1');
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -74,23 +73,8 @@ export default function ContactPage() {
                                             <Phone className="w-5 h-5 text-primary" />
                                             <span>+1 (555) 123-4567</span>
                                         </div>
-                                        <div className="flex items-start gap-4">
-                                            <MapPin className="w-5 h-5 text-primary mt-1" />
-                                            <span>123 Visionary Ave, Suite 100<br/>San Francisco, CA 94105</span>
-                                        </div>
                                     </CardContent>
                                 </Card>
-                                <div className="relative h-64 w-full rounded-lg overflow-hidden shadow-lg">
-                                     {contactMapImage && (
-                                        <Image
-                                            src={contactMapImage.imageUrl}
-                                            alt={contactMapImage.description}
-                                            fill
-                                            className="object-cover"
-                                            data-ai-hint={contactMapImage.imageHint}
-                                        />
-                                    )}
-                                </div>
                             </div>
                         </div>
                     </div>
