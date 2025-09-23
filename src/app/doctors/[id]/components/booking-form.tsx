@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
@@ -13,9 +13,16 @@ const availableTimes = [
 ]
 
 export default function BookingForm({ doctorName }: { doctorName: string }) {
-  const [date, setDate] = useState<Date | undefined>(new Date())
+  const [date, setDate] = useState<Date | undefined>()
   const [selectedTime, setSelectedTime] = useState<string | null>(null)
+  const [isClient, setIsClient] = useState(false)
   const { toast } = useToast()
+
+  useEffect(() => {
+    setIsClient(true)
+    setDate(new Date())
+  }, [])
+
 
   const handleBooking = () => {
     if (!date || !selectedTime) {
@@ -32,6 +39,10 @@ export default function BookingForm({ doctorName }: { doctorName: string }) {
       description: `Your appointment with ${doctorName} is confirmed for ${format(date, "PPP")} at ${selectedTime}.`,
     })
     setSelectedTime(null)
+  }
+
+  if (!isClient) {
+    return null;
   }
 
   return (
