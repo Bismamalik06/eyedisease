@@ -9,6 +9,7 @@ import {
   Stethoscope,
   User,
   History,
+  Upload,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -18,6 +19,7 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
+  { href: '/dashboard/upload', icon: Upload, label: 'Upload' },
   { href: '/dashboard/history', icon: History, label: 'History' },
   { href: '/doctors', icon: Stethoscope, label: 'Doctors' },
   { href: '/resources', icon: Book, label: 'Resources' },

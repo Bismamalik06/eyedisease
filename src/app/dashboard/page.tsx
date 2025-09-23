@@ -9,7 +9,7 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between space-y-2">
           <div>
             <h1 className="text-3xl font-headline font-bold tracking-tight">
-              Welcome Back, John
+              Welcome Back
             </h1>
             <p className="text-muted-foreground">
               Here&apos;s a summary of your retinal health.
