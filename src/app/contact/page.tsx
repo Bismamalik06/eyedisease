@@ -45,7 +45,7 @@ export default function ContactPage() {
                                     <form className="space-y-4" onSubmit={handleSubmit}>
                                         <div className="space-y-2">
                                             <Label htmlFor="name">Name</Label>
-                                            <Input id="name" placeholder="John Doe" required />
+                                            <Input id="name" placeholder="Your Name" required />
                                         </div>
                                         <div className="space-y-2">
                                             <Label htmlFor="email">Email</Label>

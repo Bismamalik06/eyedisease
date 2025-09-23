@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -45,7 +46,7 @@ export default function HistoryTable({ history }: { history: ScanResult[] }) {
       // Patient Info
       doc.setFontSize(12);
       doc.setFont('helvetica', 'normal');
-      doc.text(`Patient: John Doe`, 20, 40);
+      doc.text(`Patient: Your Name`, 20, 40);
       doc.text(`Scan ID: ${scan.id}`, 20, 47);
       doc.text(`Date: ${format(new Date(scan.date), 'PPP')}`, 20, 54);
       if(scan.doctor) doc.text(`Consultant: ${scan.doctor}`, 20, 61);
