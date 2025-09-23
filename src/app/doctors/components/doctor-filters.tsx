@@ -5,19 +5,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input"
 
 interface DoctorFiltersProps {
-    location: string;
+    name: string;
     specialty: string;
-    onLocationChange: (value: string) => void;
+    onNameChange: (value: string) => void;
     onSpecialtyChange: (value: string) => void;
 }
 
-export default function DoctorFilters({ location, specialty, onLocationChange, onSpecialtyChange }: DoctorFiltersProps) {
+export default function DoctorFilters({ name, specialty, onNameChange, onSpecialtyChange }: DoctorFiltersProps) {
   return (
     <div className="flex flex-col md:flex-row gap-2">
         <Input 
-            placeholder="Filter by location" 
-            value={location}
-            onChange={(e) => onLocationChange(e.target.value)}
+            placeholder="Filter by name" 
+            value={name}
+            onChange={(e) => onNameChange(e.target.value)}
             className="w-full md:w-[200px]"
         />
         <Select value={specialty} onValueChange={onSpecialtyChange}>

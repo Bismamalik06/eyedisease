@@ -8,13 +8,13 @@ import { mockDoctors } from '@/lib/data';
 import type { Doctor } from '@/lib/types';
 
 export default function DoctorsPage() {
-  const [location, setLocation] = useState('');
+  const [name, setName] = useState('');
   const [specialty, setSpecialty] = useState('all');
 
   const filteredDoctors = mockDoctors.filter((doctor: Doctor) => {
-    const matchesLocation = location === '' || doctor.location.toLowerCase().includes(location.toLowerCase());
+    const matchesName = name === '' || doctor.name.toLowerCase().includes(name.toLowerCase());
     const matchesSpecialty = specialty === 'all' || doctor.specialty.toLowerCase().replace(/ /g, '-') === specialty;
-    return matchesLocation && matchesSpecialty;
+    return matchesName && matchesSpecialty;
   });
 
   return (
@@ -26,9 +26,9 @@ export default function DoctorsPage() {
           </div>
           <div className="w-full md:w-auto">
              <DoctorFilters
-                location={location}
+                name={name}
                 specialty={specialty}
-                onLocationChange={setLocation}
+                onNameChange={setName}
                 onSpecialtyChange={setSpecialty}
              />
           </div>
