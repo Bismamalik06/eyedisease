@@ -18,21 +18,27 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useEffect, useState } from "react";
 
 export function UserNav() {
-  const userAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
+  const defaultAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
   const [name, setName] = useState("Your Name");
   const [email, setEmail] = useState("youremail@gmail.com");
   const [fallback, setFallback] = useState("U");
+  const [avatar, setAvatar] = useState(defaultAvatar?.imageUrl);
 
   const updateUserData = () => {
     if (typeof window !== 'undefined') {
       const storedName = localStorage.getItem('user_name');
       const storedEmail = localStorage.getItem('user_email');
+      const storedAvatar = localStorage.getItem('user_avatar');
+
       if (storedName) {
         setName(storedName);
         setFallback(storedName.split(' ').map(n => n[0]).join('').toUpperCase());
       }
       if (storedEmail) {
         setEmail(storedEmail);
+      }
+      if (storedAvatar) {
+        setAvatar(storedAvatar);
       }
     }
   };
@@ -53,8 +59,8 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-9 w-9 rounded-full">
           <Avatar className="h-9 w-9">
-             {userAvatar && (
-              <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />
+             {avatar && (
+              <AvatarImage src={avatar} alt="User Avatar" />
             )}
             <AvatarFallback>{fallback}</AvatarFallback>
           </Avatar>

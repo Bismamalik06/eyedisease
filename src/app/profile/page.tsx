@@ -19,8 +19,8 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
-  const userAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(userAvatar?.imageUrl || null);
+  const defaultAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(defaultAvatar?.imageUrl || null);
   const [name, setName] = useState("Your Name");
   const [email, setEmail] = useState("youremail@gmail.com");
   const [fallback, setFallback] = useState("YN");
@@ -36,12 +36,17 @@ export default function ProfilePage() {
     if (typeof window !== 'undefined') {
       const storedName = localStorage.getItem('user_name');
       const storedEmail = localStorage.getItem('user_email');
+      const storedAvatar = localStorage.getItem('user_avatar');
+
       if (storedName) {
         setName(storedName);
         setFallback(storedName.split(' ').map(n => n[0]).join(''));
       }
       if (storedEmail) {
         setEmail(storedEmail);
+      }
+      if (storedAvatar) {
+        setAvatarPreview(storedAvatar);
       }
     }
   }, []);
@@ -50,7 +55,9 @@ export default function ProfilePage() {
     if (typeof window !== 'undefined') {
         localStorage.setItem('user_name', name);
         localStorage.setItem('user_email', email);
-        // This will trigger a re-render in other components that might be listening
+        if(avatarPreview) {
+          localStorage.setItem('user_avatar', avatarPreview);
+        }
         window.dispatchEvent(new Event('storage'));
     }
     toast({
@@ -65,7 +72,8 @@ export default function ProfilePage() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setAvatarPreview(reader.result as string);
+        const newAvatarUrl = reader.result as string;
+        setAvatarPreview(newAvatarUrl);
       };
       reader.readAsDataURL(file);
     }
