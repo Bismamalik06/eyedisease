@@ -107,6 +107,9 @@ export default function ProfilePage() {
                                 mode="single"
                                 selected={dob}
                                 onSelect={setDob}
+                                captionLayout="dropdown-buttons"
+                                fromYear={new Date().getFullYear() - 120}
+                                toYear={new Date().getFullYear()}
                                 initialFocus
                                 />
                             </PopoverContent>
