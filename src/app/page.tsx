@@ -31,7 +31,7 @@ const features = [
 const heroImage = PlaceHolderImages.find(p => p.id === 'hero-image-1');
 
 export default function Home() {
-  const heroImageUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuC3eLHbzjsaJvrmqp8aLJsMpxIjcVHZ2g-8thDooGGxBEWukMWIQah1UbBCY9r7Nlof5XWMxpQsn2Ezq4XI5nMSM9LiEFi5Civf3q7m0iygIOhwqqogtURvPGMrxkuvaM-RJYfl11rbjFl1ySM4OGXh7xPfUo-C9QRpvco-BCUDk1WQZdBXjhJTq1rjXy_ekJ9hRG1jtJEIrKTp23R4X2Zx_S9p9w6qP6GFBCNFgNfqoSdId6YQnv34yQbwZw6lbhrcVkwlOIV58A";
+  const heroImageUrl = heroImage?.imageUrl || '';
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -42,9 +42,9 @@ export default function Home() {
             <div className="absolute inset-0 bg-background/30 dark:bg-background/60"></div>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                 <div className="max-w-3xl mx-auto">
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white">Welcome to VisionCheck</h1>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white">AI-Powered Eye Disease Detection</h1>
                     <p className="mt-4 text-base sm:text-lg lg:text-xl text-gray-200 dark:text-gray-300 max-w-2xl mx-auto">
-                        Your partner in eye health. Our AI-powered technology detects retinal diseases early, and our seamless appointment booking system connects you with top specialists.
+                        Early detection saves sight. Upload your retinal scans for instant AI analysis and connect with specialists.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                         <Button asChild size="lg" className="min-w-[120px] h-12 px-6 text-base font-bold shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105">
