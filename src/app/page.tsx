@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Eye, ShieldCheck, Stethoscope } from 'lucide-react';
 import { MainNav } from '@/components/layout/main-nav';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Footer } from '@/components/layout/footer';
 
 const features = [
   {
@@ -41,7 +42,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-background/30 dark:bg-background/60"></div>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                 <div className="max-w-3xl mx-auto">
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white">Welcome to Visionary</h1>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-white">Welcome to VisionCheck</h1>
                     <p className="mt-4 text-base sm:text-lg lg:text-xl text-gray-200 dark:text-gray-300 max-w-2xl mx-auto">
                         Your partner in eye health. Our AI-powered technology detects retinal diseases early, and our seamless appointment booking system connects you with top specialists.
                     </p>
@@ -128,15 +129,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="bg-card border-t">
-        <div className="container mx-auto px-4 md:px-6 py-6 flex justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Visionary. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link href="#" className="hover:text-primary">Privacy Policy</Link>
-            <Link href="#" className="hover:text-primary">Terms of Service</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

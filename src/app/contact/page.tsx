@@ -12,6 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Footer } from '@/components/layout/footer';
 
 export default function ContactPage() {
     const { toast } = useToast();
@@ -67,7 +68,7 @@ export default function ContactPage() {
                                     <CardContent className="space-y-4 text-muted-foreground">
                                         <div className="flex items-center gap-4">
                                             <Mail className="w-5 h-5 text-primary" />
-                                            <a href="mailto:contact@visionary.com" className="hover:text-primary">contact@visionary.com</a>
+                                            <a href="mailto:contact@visionary.com" className="hover:text-primary">contact@visioncheck.com</a>
                                         </div>
                                         <div className="flex items-center gap-4">
                                             <Phone className="w-5 h-5 text-primary" />
@@ -80,15 +81,7 @@ export default function ContactPage() {
                     </div>
                 </section>
             </main>
-             <footer className="bg-card border-t">
-                <div className="container mx-auto px-4 md:px-6 py-6 flex justify-between items-center text-sm text-muted-foreground">
-                <p>&copy; {new Date().getFullYear()} Visionary. All rights reserved.</p>
-                <div className="flex gap-4">
-                    <Link href="#" className="hover:text-primary">Privacy Policy</Link>
-                    <Link href="#" className="hover:text-primary">Terms of Service</Link>
-                </div>
-                </div>
-            </footer>
+             <Footer />
         </div>
     );
 }
