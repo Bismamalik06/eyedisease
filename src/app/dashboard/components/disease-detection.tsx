@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef } from 'react';
@@ -99,7 +100,7 @@ export default function DiseaseDetection() {
       <CardHeader>
         <CardTitle className="font-headline text-2xl">AI Disease Detection</CardTitle>
         <CardDescription>
-          Upload a retinal scan to get an AI-powered analysis for common eye diseases.
+          Upload a retinal scan for an AI-powered analysis of conditions like Diabetic Retinopathy, Glaucoma, and Macular Degeneration.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid md:grid-cols-2 gap-8">
