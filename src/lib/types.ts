@@ -1,3 +1,4 @@
+
 export type DetectedCondition = {
   condition: string;
   confidenceScore: number;
@@ -9,6 +10,7 @@ export type ScanResult = {
   imageUrl: string;
   results: DetectedCondition[];
   doctor?: string;
+  userEmail?: string;
 };
 
 export type Doctor = {

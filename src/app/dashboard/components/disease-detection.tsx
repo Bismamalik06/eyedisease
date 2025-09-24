@@ -12,6 +12,7 @@ import { aiDiseaseDetection } from '@/ai/flows/ai-disease-detection';
 import type { AiDiseaseDetectionOutput } from '@/ai/flows/ai-disease-detection';
 import ResultsDisplay from './results-display';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { saveScanResult } from '@/services/scans';
 
 export default function DiseaseDetection() {
   const [file, setFile] = useState<File | null>(null);
@@ -77,15 +78,20 @@ export default function DiseaseDetection() {
     try {
       const result = await aiDiseaseDetection({ photoDataUri: preview });
       setResults(result);
+
+      // Save results to database
+      const userEmail = localStorage.getItem('user_email') || 'anonymous';
+      await saveScanResult(userEmail, preview, result.detectedConditions);
+
       toast({
         title: 'Analysis Complete',
-        description: 'View the detection results below.',
+        description: 'View the detection results below. The record has been saved to your history.',
       });
     } catch (error) {
-      console.error('Analysis failed:', error);
+      console.error('Analysis or saving failed:', error);
       toast({
-        title: 'Analysis Failed',
-        description: 'An error occurred during analysis. Please try again.',
+        title: 'An Error Occurred',
+        description: 'The analysis or saving process failed. Please try again.',
         variant: 'destructive',
       });
     } finally {
