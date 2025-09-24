@@ -20,6 +20,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
 import { UserNav } from '@/components/user-nav';
 import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
@@ -38,6 +39,19 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    if (!isLoggedIn) {
+      router.replace('/login');
+    }
+  }, [router]);
+
+  if (!isClient) {
+    return null; 
+  }
 
   const NavLinks = ({isMobile = false}: {isMobile?: boolean}) => (
     <nav className={cn("grid items-start gap-2 text-sm font-medium", isMobile && "px-4")}>

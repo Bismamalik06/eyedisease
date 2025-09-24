@@ -1,4 +1,8 @@
+
+'use client';
+
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -6,6 +10,15 @@ import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleLogin = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('isLoggedIn', 'true');
+    }
+    router.push('/dashboard');
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md space-y-8">
@@ -34,10 +47,8 @@ export default function LoginPage() {
                 </div>
                 <Input id="password" type="password" required />
               </div>
-              <Button type="submit" className="w-full">
-                <Link href="/dashboard" className="w-full">
-                    Log In
-                </Link>
+              <Button type="submit" className="w-full" onClick={handleLogin}>
+                Log In
               </Button>
               <Button variant="outline" className="w-full">
                 <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">

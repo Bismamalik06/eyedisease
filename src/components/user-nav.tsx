@@ -16,6 +16,7 @@ import {
 import { LayoutDashboard, LifeBuoy, LogOut, User } from 'lucide-react';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export function UserNav() {
   const defaultAvatar = PlaceHolderImages.find((p) => p.id === 'user-avatar-1');
@@ -23,6 +24,7 @@ export function UserNav() {
   const [email, setEmail] = useState("youremail@gmail.com");
   const [fallback, setFallback] = useState("U");
   const [avatar, setAvatar] = useState(defaultAvatar?.imageUrl);
+  const router = useRouter();
 
   const updateUserData = () => {
     if (typeof window !== 'undefined') {
@@ -53,6 +55,12 @@ export function UserNav() {
     }
   }, []);
 
+  const handleLogout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('isLoggedIn');
+    }
+    router.push('/login');
+  };
 
   return (
     <DropdownMenu>
@@ -98,11 +106,9 @@ export function UserNav() {
             </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-            <Link href="/login">
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Log out</span>
-            </Link>
+        <DropdownMenuItem onClick={handleLogout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            <span>Log out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
